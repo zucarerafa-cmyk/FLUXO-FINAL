@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produtos | FLUXO Equipamentos Esportivos</title>
+
+    <!-- Estilos compartilhados do site -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Estilos exclusivos do catálogo -->
+    <link rel="stylesheet" href="produtos.css">
+
+    <script src="estoque.js" defer></script>
+    <script src="extras.js" defer></script>
+    <script src="conta.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="produtos.js" defer></script>
+    <!-- Extras: modo escuro, favoritos, estoque, WhatsApp -->
+    <link rel="stylesheet" href="extras.css">
+    <script src="tema.js"></script>
+</head>
+<body>
+
+    <!-- NAVBAR: mesma estrutura do index.html -->
+    <header class="cabecalho">
+        <nav class="navbar">
+
+            <a href="index.html#inicio" class="logo">
+                <img src="logo.fluxo.png" alt="Logo FLUXO">
+            </a>
+
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                    aria-controls="menu"
+                    type="button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="menu" id="menu">
+                <div class="links">
+                    <a href="index.html">Início</a>
+                    <a href="produtos.html" aria-current="page">Produtos</a>
+                    <a href="como-funciona.html">Como funciona</a>
+                    <a href="sobre-nos.html">Sobre nós</a>
+                </div>
+
+                <div class="acoes">
+                    <a href="login.html" class="botao">Entrar</a>
+                    <a href="cadastro.html" class="botao">Criar conta</a>
+                </div>
+            </div>
+
+        </nav>
+    </header>
+
+    <main class="pagina-produtos">
+
+        <!-- BANNER -->
+        <section class="produtos-banner">
+            <div class="produtos-banner-conteudo">
+                <h1>Produtos</h1>
+                <p>
+                    Confira nossa seleção de equipamentos
+                    esportivos para elevar sua performance.
+                </p>
+            </div>
+        </section>
+
+        <!-- CATÁLOGO -->
+        <section class="catalogo" aria-label="Catálogo de equipamentos">
+
+            <!-- BUSCA E FILTROS -->
+            <form class="filtro-barra" id="filtro-barra" role="search" novalidate>
+
+                <div class="filtro-busca">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+                    <input type="search"
+                           id="filtro-busca"
+                           placeholder="Buscar equipamento (ex.: bicicleta, caiaque)"
+                           autocomplete="off"
+                           aria-label="Buscar equipamento">
+                    <button type="button" class="filtro-busca-limpar" id="filtro-busca-limpar"
+                            aria-label="Limpar busca" hidden>&times;</button>
+                </div>
+
+                <div class="filtro-campo">
+                    <label for="filtro-preco">Preço por dia</label>
+                    <select id="filtro-preco">
+                        <option value="todos">Todos os preços</option>
+                        <option value="ate30">Até R$ 30</option>
+                        <option value="30a60">R$ 30 a R$ 60</option>
+                        <option value="acima60">Acima de R$ 60</option>
+                    </select>
+                </div>
+
+                <div class="filtro-campo">
+                    <label for="filtro-ordem">Ordenar por</label>
+                    <select id="filtro-ordem">
+                        <option value="padrao">Destaques</option>
+                        <option value="menor">Menor preço</option>
+                        <option value="maior">Maior preço</option>
+                        <option value="nome">Nome (A-Z)</option>
+                    </select>
+                </div>
+
+            </form>
+
+            <div class="filtro-categorias" id="filtro-categorias" role="group" aria-label="Filtrar por categoria">
+                <button type="button" class="filtro-chip ativo" data-categoria="todas" aria-pressed="true">Todos</button>
+                <button type="button" class="filtro-chip" data-categoria="aquaticos" aria-pressed="false">Aquáticos</button>
+                <button type="button" class="filtro-chip" data-categoria="quadra" aria-pressed="false">Quadra e campo</button>
+                <button type="button" class="filtro-chip" data-categoria="ruas" aria-pressed="false">Bike e patins</button>
+                <button type="button" class="filtro-chip" data-categoria="camping" aria-pressed="false">Camping e aventura</button>
+            </div>
+
+            <div class="filtro-resumo">
+                <p id="filtro-contagem" role="status" aria-live="polite"></p>
+                <button type="button" class="filtro-limpar" id="filtro-limpar" hidden>Limpar filtros</button>
+            </div>
+
+            <!-- SEM RESULTADOS -->
+            <div class="catalogo-vazio" id="catalogo-vazio" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+                <h2 id="catalogo-vazio-titulo">Nenhum equipamento encontrado</h2>
+                <p id="catalogo-vazio-texto">Tente buscar por outro nome ou ajuste os filtros.</p>
+                <button type="button" class="catalogo-vazio-botao" id="catalogo-vazio-limpar">Limpar filtros</button>
+            </div>
+
+            <div class="catalogo-lista">
+
+                <!-- RAQUETE -->
+                <article class="catalogo-card" data-categoria="quadra" data-preco="45" data-nome="Raquete de Beach Tennis" data-palavras="praia areia beach tennis">
+                    <a href="produto.html?item=raquete"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes da raquete de beach tennis">
+                        <img src="raquete.png"
+                             alt="Raquete de Beach Tennis FLUXO"
+                             loading="eager">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Raquete de Beach Tennis</h2>
+                        <p class="catalogo-preco">R$ 45,00 <span>/dia</span></p>
+                        <a href="produto.html?item=raquete"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- BICICLETA -->
+                <article class="catalogo-card" data-categoria="ruas" data-preco="75" data-nome="Bicicleta MTB" data-palavras="bike mtb ciclismo trilha">
+                    <a href="produto.html?item=bicicleta"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes da bicicleta MTB">
+                        <img src="bicicleta.png"
+                             alt="Bicicleta MTB FLUXO"
+                             loading="eager">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Bicicleta MTB</h2>
+                        <p class="catalogo-preco">R$ 75,00 <span>/dia</span></p>
+                        <a href="produto.html?item=bicicleta"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- STAND UP PADDLE -->
+                <article class="catalogo-card" data-categoria="aquaticos" data-preco="90" data-nome="Stand Up Paddle" data-palavras="prancha remo lago mar sup">
+                    <a href="produto.html?item=sup"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes do stand up paddle">
+                        <img src="stand-up-paddle.png"
+                             alt="Prancha de stand up paddle FLUXO"
+                             loading="eager">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Stand Up Paddle</h2>
+                        <p class="catalogo-preco">R$ 90,00 <span>/dia</span></p>
+                        <a href="produto.html?item=sup"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- PATINS -->
+                <article class="catalogo-card" data-categoria="ruas" data-preco="40" data-nome="Patins Inline" data-palavras="skate inline rolimã">
+                    <a href="produto.html?item=patins"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes dos patins inline">
+                        <img src="patins.png"
+                             alt="Patins inline FLUXO"
+                             loading="eager">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Patins Inline</h2>
+                        <p class="catalogo-preco">R$ 40,00 <span>/dia</span></p>
+                        <a href="produto.html?item=patins"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- BARRACA -->
+                <article class="catalogo-card" data-categoria="camping" data-preco="40" data-nome="Barraca de Camping" data-palavras="acampar camping trilha">
+                    <a href="produto.html?item=barraca"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes da barraca de camping">
+                        <img src="barraca.png"
+                             alt="Barraca de camping FLUXO"
+                             loading="lazy">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Barraca de Camping</h2>
+                        <p class="catalogo-preco">R$ 40,00 <span>/dia</span></p>
+                        <a href="produto.html?item=barraca"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- CAIAQUE -->
+                <article class="catalogo-card" data-categoria="aquaticos" data-preco="80" data-nome="Caiaque Sit-on-Top" data-palavras="remo lago rio mar canoa">
+                    <a href="produto.html?item=caiaque"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes do caiaque">
+                        <img src="caiaque.png"
+                             alt="Caiaque sit-on-top FLUXO"
+                             loading="lazy">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Caiaque Sit-on-Top</h2>
+                        <p class="catalogo-preco">R$ 80,00 <span>/dia</span></p>
+                        <a href="produto.html?item=caiaque"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- BOLA -->
+                <article class="catalogo-card" data-categoria="quadra" data-preco="15" data-nome="Bola de Futebol" data-palavras="futebol campo jogo">
+                    <a href="produto.html?item=bola"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes da bola de futebol">
+                        <img src="bola.png"
+                             alt="Bola de futebol FLUXO"
+                             loading="lazy">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Bola de Futebol</h2>
+                        <p class="catalogo-preco">R$ 15,00 <span>/dia</span></p>
+                        <a href="produto.html?item=bola"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- KIT DE BADMINTON -->
+                <article class="catalogo-card" data-categoria="quadra" data-preco="45" data-nome="Kit de Badminton" data-palavras="peteca raquete jogo">
+                    <a href="produto.html?item=badminton"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes do kit de badminton">
+                        <img src="kit-badminton.png"
+                             alt="Kit de badminton FLUXO"
+                             loading="lazy">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Kit de Badminton</h2>
+                        <p class="catalogo-preco">R$ 45,00 <span>/dia</span></p>
+                        <a href="produto.html?item=badminton"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- PRANCHA DE SURF -->
+                <article class="catalogo-card" data-categoria="aquaticos" data-preco="85" data-nome="Prancha de Surf" data-palavras="surf onda mar praia prancha">
+                    <a href="produto.html?item=prancha"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes da prancha de surf">
+                        <img src="prancha-de-surf.png"
+                             alt="Prancha de surf FLUXO"
+                             loading="lazy">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Prancha de Surf</h2>
+                        <p class="catalogo-preco">R$ 85,00 <span>/dia</span></p>
+                        <a href="produto.html?item=prancha"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- ROUPA DE SURF -->
+                <article class="catalogo-card" data-categoria="aquaticos" data-preco="35" data-nome="Roupa de Surf" data-palavras="neoprene surf mergulho traje mar">
+                    <a href="produto.html?item=roupa-surf"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes da roupa de surf">
+                        <img src="roupa-de-surf.png"
+                             alt="Roupa de surf FLUXO"
+                             loading="lazy">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Roupa de Surf</h2>
+                        <p class="catalogo-preco">R$ 35,00 <span>/dia</span></p>
+                        <a href="produto.html?item=roupa-surf"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- KIT DE NATAÇÃO -->
+                <article class="catalogo-card" data-categoria="aquaticos" data-preco="30" data-nome="Kit de Natação" data-palavras="nadar piscina mergulho snorkel mascara nadadeira touca">
+                    <a href="produto.html?item=natacao"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes do kit de natação">
+                        <img src="kit-natacao.png"
+                             alt="Kit de natação FLUXO"
+                             loading="lazy">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Kit de Natação</h2>
+                        <p class="catalogo-preco">R$ 30,00 <span>/dia</span></p>
+                        <a href="produto.html?item=natacao"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- KIT DE SEGURANÇA -->
+                <article class="catalogo-card" data-categoria="aquaticos" data-preco="25" data-nome="Kit de Segurança" data-palavras="colete salva-vidas capacete bolsa estanque seguranca leash">
+                    <a href="produto.html?item=seguranca"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes do kit de segurança">
+                        <img src="kit-seguranca.png"
+                             alt="Kit de segurança FLUXO"
+                             loading="lazy">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Kit de Segurança</h2>
+                        <p class="catalogo-preco">R$ 25,00 <span>/dia</span></p>
+                        <a href="produto.html?item=seguranca"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- REDE DE VÔLEI -->
+                <article class="catalogo-card" data-categoria="quadra" data-preco="50" data-nome="Rede de Vôlei" data-palavras="volei volleyball praia areia quadra poste">
+                    <a href="produto.html?item=rede-volei"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes da rede de vôlei">
+                        <img src="rede-volei.png"
+                             alt="Rede de vôlei FLUXO"
+                             loading="lazy">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Rede de Vôlei</h2>
+                        <p class="catalogo-preco">R$ 50,00 <span>/dia</span></p>
+                        <a href="produto.html?item=rede-volei"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- MESA DE PING-PONG -->
+                <article class="catalogo-card" data-categoria="quadra" data-preco="70" data-nome="Mesa de Ping-Pong" data-palavras="tenis de mesa pingpong ping pong raquete bola jogo">
+                    <a href="produto.html?item=pingpong"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes da mesa de ping-pong">
+                        <img src="mesa-de-pingpong.png"
+                             alt="Mesa de ping-pong FLUXO"
+                             loading="lazy">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Mesa de Ping-Pong</h2>
+                        <p class="catalogo-preco">R$ 70,00 <span>/dia</span></p>
+                        <a href="produto.html?item=pingpong"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- KIT DE PICKLEBALL -->
+                <article class="catalogo-card" data-categoria="quadra" data-preco="50" data-nome="Kit de Pickleball" data-palavras="pickle pickleball raquete paddle bolinha jogo">
+                    <a href="produto.html?item=pickleball"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes do kit de pickleball">
+                        <img src="kit-pickleball.png"
+                             alt="Kit de pickleball FLUXO"
+                             loading="lazy">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Kit de Pickleball</h2>
+                        <p class="catalogo-preco">R$ 50,00 <span>/dia</span></p>
+                        <a href="produto.html?item=pickleball"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+                <!-- KIT DE SLACKLINE -->
+                <article class="catalogo-card" data-categoria="camping" data-preco="40" data-nome="Kit de Slackline" data-palavras="slack equilibrio fita corda parque arvore aventura">
+                    <a href="produto.html?item=slackline"
+                       class="catalogo-imagem"
+                       aria-label="Ver detalhes do kit de slackline">
+                        <img src="kit-slackline.png"
+                             alt="Kit de slackline FLUXO"
+                             loading="lazy">
+                    </a>
+
+                    <div class="catalogo-info">
+                        <h2>Kit de Slackline</h2>
+                        <p class="catalogo-preco">R$ 40,00 <span>/dia</span></p>
+                        <a href="produto.html?item=slackline"
+                           class="catalogo-alugar">Alugar</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER: mesma estrutura do site -->
+    <footer class="rodape">
+
+        <div class="rodape-conteudo">
+
+            <div class="rodape-marca">
+                <a href="index.html#inicio" class="rodape-logo">
+                    <img src="logo.fluxo.png" alt="FLUXO">
+                </a>
+
+                <p>
+                    Facilitamos o seu acesso ao esporte com
+                    equipamentos de qualidade e praticidade
+                    que cabem no seu ritmo.
+                </p>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3>Links rápidos</h3>
+                <a href="produtos.html">Produtos</a>
+                <a href="como-funciona.html">Como Funciona</a>
+                <a href="sobre-nos.html">Sobre nós</a>
+                <a href="login.html">Login</a>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3>Contatos</h3>
+                <a href="https://wa.me/5512209872233"
+                   target="_blank"
+                   rel="noopener noreferrer">(12) 20987-2233</a>
+                <a href="mailto:fluxoesporte@gmail.com">
+                    fluxoesporte@gmail.com
+                </a>
+                <span>São Paulo - SP</span>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3>Ajuda</h3>
+                <a href="perguntas-frequentes.html">Perguntas frequentes</a>
+                <a href="politica-de-locacao.html">Política de locação</a>
+                <a href="termos-de-uso.html">Termos de uso</a>
+            </div>
+
+        </div>
+
+        <div class="rodape-inferior">
+            <p>© 2026 Fluxo. Todos os direitos reservados.</p>
+
+            <a href="https://www.instagram.com/fluxo.esporte/?utm_source=ig_web_button_share_sheet"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram da FLUXO"
+               class="instagram-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                    <circle cx="12" cy="12" r="4"/>
+                    <circle cx="18" cy="6" r="1"
+                            fill="currentColor" stroke="none"/>
+                </svg>
+            </a>
+        </div>
+
+    </footer>
+
+</body>
+</html>

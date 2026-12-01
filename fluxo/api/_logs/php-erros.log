@@ -1,0 +1,22 @@
+[01-Dec-2026 08:46:15 America/Sao_Paulo] [FLUXO] ParseError: syntax error, unexpected token ",", expecting ";" em config.php:58
+[01-Dec-2026 08:46:15 America/Sao_Paulo] PHP Parse error:  syntax error, unexpected token ",", expecting ";" in C:\xampp\htdocs\fluxo\api\config.php on line 58
+[01-Dec-2026 08:46:52 America/Sao_Paulo] [FLUXO] ParseError: syntax error, unexpected token ",", expecting ";" em config.php:58
+[01-Dec-2026 08:46:52 America/Sao_Paulo] PHP Parse error:  syntax error, unexpected token ",", expecting ";" in C:\xampp\htdocs\fluxo\api\config.php on line 58
+[01-Dec-2026 08:47:44 America/Sao_Paulo] [FLUXO] ParseError: syntax error, unexpected token ",", expecting ";" em config.php:58
+[01-Dec-2026 08:47:44 America/Sao_Paulo] PHP Parse error:  syntax error, unexpected token ",", expecting ";" in C:\xampp\htdocs\fluxo\api\config.php on line 58
+[01-Dec-2026 08:47:45 America/Sao_Paulo] [FLUXO] ParseError: syntax error, unexpected token ",", expecting ";" em config.php:58
+[01-Dec-2026 08:47:45 America/Sao_Paulo] PHP Parse error:  syntax error, unexpected token ",", expecting ";" in C:\xampp\htdocs\fluxo\api\config.php on line 58
+[01-Dec-2026 08:48:05 America/Sao_Paulo] [FLUXO] ParseError: syntax error, unexpected token ",", expecting ";" em config.php:58
+[01-Dec-2026 08:48:05 America/Sao_Paulo] PHP Parse error:  syntax error, unexpected token ",", expecting ";" in C:\xampp\htdocs\fluxo\api\config.php on line 58
+[01-Dec-2026 08:49:02 America/Sao_Paulo] [FLUXO] ParseError: syntax error, unexpected token ",", expecting ";" em config.php:58
+[01-Dec-2026 08:49:02 America/Sao_Paulo] PHP Parse error:  syntax error, unexpected token ",", expecting ";" in C:\xampp\htdocs\fluxo\api\config.php on line 58
+[01-Dec-2026 08:53:16 America/Sao_Paulo] PHP Warning:  Undefined array key "email" in C:\xampp\htdocs\fluxo\api\nucleo.php on line 568
+[01-Dec-2026 08:53:16 America/Sao_Paulo] PHP Warning:  Trying to access array offset on value of type null in C:\xampp\htdocs\fluxo\api\nucleo.php on line 569
+[01-Dec-2026 08:54:50 America/Sao_Paulo] PHP Warning:  Undefined array key "email" in C:\xampp\htdocs\fluxo\api\nucleo.php on line 568
+[01-Dec-2026 08:54:50 America/Sao_Paulo] PHP Warning:  Trying to access array offset on value of type null in C:\xampp\htdocs\fluxo\api\nucleo.php on line 569
+[01-Dec-2026 09:00:10 America/Sao_Paulo] [FLUXO] ParseError: Unclosed '[' on line 9 em config.php:60
+[01-Dec-2026 09:00:10 America/Sao_Paulo] PHP Parse error:  Unclosed '[' on line 9 in C:\xampp\htdocs\fluxo\api\config.php on line 60
+[01-Dec-2026 09:00:12 America/Sao_Paulo] [FLUXO] ParseError: Unclosed '[' on line 9 em config.php:60
+[01-Dec-2026 09:00:12 America/Sao_Paulo] PHP Parse error:  Unclosed '[' on line 9 in C:\xampp\htdocs\fluxo\api\config.php on line 60
+[01-Dec-2026 09:34:29 America/Sao_Paulo] PHP Warning:  Undefined array key "email" in C:\xampp\htdocs\fluxo\api\nucleo.php on line 568
+[01-Dec-2026 09:34:29 America/Sao_Paulo] PHP Warning:  Trying to access array offset on value of type null in C:\xampp\htdocs\fluxo\api\nucleo.php on line 569

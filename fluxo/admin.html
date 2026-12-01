@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Painel administrativo | FLUXO Equipamentos Esportivos</title>
+
+    <!-- Estilos compartilhados do site -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Estilos exclusivos do painel administrativo -->
+    <link rel="stylesheet" href="admin.css">
+
+    <script src="extras.js" defer></script>
+    <script src="script.js" defer></script>
+    <script src="admin.js" defer></script>
+    <!-- Extras: modo escuro -->
+    <link rel="stylesheet" href="extras.css">
+    <script src="tema.js"></script>
+</head>
+<body>
+
+    <!-- NAVBAR: mesma estrutura do restante do site -->
+    <header class="cabecalho">
+        <nav class="navbar">
+
+            <a href="index.html#inicio" class="logo">
+                <img src="logo.fluxo.png" alt="Logo FLUXO">
+            </a>
+
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                    aria-controls="menu"
+                    type="button">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="menu" id="menu">
+                <div class="links">
+                    <a href="index.html">Início</a>
+                    <a href="produtos.html">Produtos</a>
+                    <a href="como-funciona.html">Como funciona</a>
+                    <a href="sobre-nos.html">Sobre nós</a>
+                </div>
+
+                <div class="acoes" id="ad-navbar-acoes">
+                    <a href="login.html" class="botao">Entrar</a>
+                </div>
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- ========== ENTRAR COMO ADMINISTRADOR ========== -->
+    <main class="pagina-admin" id="ad-pagina">
+
+        <section class="ad-login" id="ad-login" hidden>
+            <div class="ad-login-caixa">
+                <h1>Painel <span>administrativo</span></h1>
+                <p>Acesso exclusivo da equipe FLUXO. Entre com a conta de administrador.</p>
+
+                <div class="ad-aviso-form" id="ad-login-erro" role="alert" hidden></div>
+
+                <form id="ad-form-login" novalidate>
+                    <label class="ad-rotulo" for="ad-email">
+                        <span>E-mail</span>
+                        <input class="ad-campo" type="email" id="ad-email" autocomplete="username" required>
+                    </label>
+
+                    <label class="ad-rotulo" for="ad-senha" style="margin-top: 14px;">
+                        <span>Senha</span>
+                        <input class="ad-campo" type="password" id="ad-senha" autocomplete="current-password" required>
+                    </label>
+
+                    <button class="ad-botao" type="submit" id="ad-botao-entrar" style="margin-top: 20px;">Entrar</button>
+                </form>
+            </div>
+        </section>
+
+        <div class="ad-painel" id="ad-painel" hidden>
+
+            <!-- TOPO -->
+            <section class="ad-topo">
+                <div class="ad-topo-conteudo">
+                    <div>
+                        <span class="ad-etiqueta">Área da equipe</span>
+                        <h1>Painel <span>administrativo</span></h1>
+                        <p id="ad-topo-texto">Reservas, estoque, clientes e finanças da FLUXO em um só lugar.</p>
+                    </div>
+
+                    <div class="ad-topo-acoes">
+                        <span class="ad-atualizado" id="ad-atualizado">Carregando...</span>
+                        <button class="ad-botao-sec" type="button" id="ad-atualizar">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg>
+                            Atualizar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABAS -->
+            <div class="ad-abas-faixa">
+                <nav class="ad-abas" id="ad-abas" aria-label="Seções do painel">
+                    <button class="ad-aba ativa" type="button" data-aba="visao">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+                        Visão geral
+                    </button>
+                    <button class="ad-aba" type="button" data-aba="reservas">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+                        Reservas
+                    </button>
+                    <button class="ad-aba" type="button" data-aba="estoque">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+                        Estoque
+                    </button>
+                    <button class="ad-aba" type="button" data-aba="clientes">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5.5-5-6.5"/></svg>
+                        Clientes
+                    </button>
+                    <button class="ad-aba" type="button" data-aba="financeiro">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+                        Financeiro
+                    </button>
+                </nav>
+            </div>
+
+            <div class="ad-conteudo">
+
+                <!-- PERÍODO (Visão geral e Financeiro) -->
+                <div class="ad-cartao ad-barra" id="ad-barra-periodo">
+                    <div class="ad-filtros" id="ad-periodos" role="group" aria-label="Período">
+                        <button class="ad-filtro" type="button" data-periodo="30d">30 dias</button>
+                        <button class="ad-filtro" type="button" data-periodo="90d">90 dias</button>
+                        <button class="ad-filtro ativo" type="button" data-periodo="6m">6 meses</button>
+                        <button class="ad-filtro" type="button" data-periodo="12m">12 meses</button>
+                        <button class="ad-filtro" type="button" data-periodo="tudo">Tudo</button>
+                        <button class="ad-filtro" type="button" data-periodo="custom">Personalizado</button>
+                    </div>
+
+                    <div class="ad-periodo-datas" id="ad-periodo-datas" hidden>
+                        <input class="ad-campo" type="date" id="ad-periodo-de" aria-label="Data inicial">
+                        <span class="ad-texto-suave">até</span>
+                        <input class="ad-campo" type="date" id="ad-periodo-ate" aria-label="Data final">
+                        <button class="ad-botao pequeno" type="button" id="ad-periodo-aplicar">Aplicar</button>
+                    </div>
+
+                    <span class="ad-texto-suave" id="ad-periodo-texto"></span>
+                </div>
+
+                <!-- ========== VISÃO GERAL ========== -->
+                <section class="ad-secao" id="sec-visao">
+                    <div class="ad-kpis" id="visao-kpis"></div>
+
+                    <div class="ad-grade-2">
+                        <div class="ad-cartao">
+                            <div class="ad-cartao-topo">
+                                <h2>Receita, custos e lucro por mês</h2>
+                            </div>
+                            <div id="visao-grafico-mensal"></div>
+                        </div>
+
+                        <div class="ad-cartao">
+                            <div class="ad-cartao-topo">
+                                <h2>Agenda de hoje</h2>
+                            </div>
+                            <div class="ad-agenda" id="visao-agenda"></div>
+                            <p class="ad-texto-suave" style="margin-top: 12px;">Clique em um número para ver as reservas.</p>
+                        </div>
+                    </div>
+
+                    <div class="ad-grade-3">
+                        <div class="ad-cartao">
+                            <div class="ad-cartao-topo"><h2>Formas de pagamento</h2></div>
+                            <div id="visao-metodos"></div>
+                        </div>
+                        <div class="ad-cartao">
+                            <div class="ad-cartao-topo"><h2>Reservas por status</h2></div>
+                            <div id="visao-status"></div>
+                        </div>
+                        <div class="ad-cartao">
+                            <div class="ad-cartao-topo"><h2>Mais alugados</h2></div>
+                            <div id="visao-top"></div>
+                        </div>
+                    </div>
+
+                    <div class="ad-cartao">
+                        <div class="ad-cartao-topo">
+                            <h2>Últimas reservas</h2>
+                            <button class="ad-link" type="button" data-ir-aba="reservas">Ver todas</button>
+                        </div>
+                        <div id="visao-recentes"></div>
+                    </div>
+                </section>
+
+                <!-- ========== RESERVAS ========== -->
+                <section class="ad-secao" id="sec-reservas" hidden>
+                    <div class="ad-cartao">
+                        <div class="ad-cartao-topo">
+                            <h2>Reservas</h2>
+                            <a class="ad-botao-sec pequeno" id="reservas-exportar" href="api/admin_exportar.php?tipo=reservas">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+                                Exportar CSV
+                            </a>
+                        </div>
+
+                        <div class="ad-barra" style="margin-bottom: 12px;">
+                            <div class="ad-filtros" id="reservas-status" role="group" aria-label="Filtrar por status">
+                                <button class="ad-filtro ativo" type="button" data-status="">Todas <span data-conta="total">0</span></button>
+                                <button class="ad-filtro" type="button" data-status="agendada">Agendadas <span data-conta="agendada">0</span></button>
+                                <button class="ad-filtro" type="button" data-status="em_andamento">Em andamento <span data-conta="em_andamento">0</span></button>
+                                <button class="ad-filtro" type="button" data-status="concluida">Concluídas <span data-conta="concluida">0</span></button>
+                                <button class="ad-filtro" type="button" data-status="cancelada">Canceladas <span data-conta="cancelada">0</span></button>
+                            </div>
+                        </div>
+
+                        <div class="ad-barra" style="margin-bottom: 16px;">
+                            <label class="ad-busca">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                                <input class="ad-campo" type="search" id="reservas-busca" placeholder="Buscar por código, cliente ou e-mail">
+                            </label>
+
+                            <div class="ad-periodo-datas">
+                                <select class="ad-select" id="reservas-pagamento" aria-label="Pagamento">
+                                    <option value="">Todos os pagamentos</option>
+                                    <option value="aprovado">Pagamento aprovado</option>
+                                    <option value="pendente">Pagamento pendente</option>
+                                    <option value="estornado">Estornado</option>
+                                    <option value="cancelado">Cancelado</option>
+                                    <option value="recusado">Recusado</option>
+                                </select>
+                                <input class="ad-campo" type="date" id="reservas-de" aria-label="Criadas a partir de">
+                                <span class="ad-texto-suave">até</span>
+                                <input class="ad-campo" type="date" id="reservas-ate" aria-label="Criadas até">
+                                <button class="ad-botao-sec pequeno" type="button" id="reservas-limpar">Limpar</button>
+                            </div>
+                        </div>
+
+                        <div id="reservas-tabela"></div>
+                        <div class="ad-paginacao" id="reservas-paginacao"></div>
+                    </div>
+                </section>
+
+                <!-- ========== ESTOQUE ========== -->
+                <section class="ad-secao" id="sec-estoque" hidden>
+                    <div class="ad-kpis" id="estoque-kpis"></div>
+
+                    <div class="ad-cartao">
+                        <div class="ad-cartao-topo">
+                            <h2>Equipamentos e estoque</h2>
+                            <small>A disponibilidade de hoje considera as reservas agendadas e em andamento.</small>
+                        </div>
+                        <div class="ad-barra" style="margin-bottom: 16px;">
+                            <label class="ad-busca">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                                <input class="ad-campo" type="search" id="estoque-busca" placeholder="Buscar equipamento ou categoria">
+                            </label>
+                        </div>
+                        <div id="estoque-tabela"></div>
+                    </div>
+                </section>
+
+                <!-- ========== CLIENTES ========== -->
+                <section class="ad-secao" id="sec-clientes" hidden>
+                    <div class="ad-cartao">
+                        <div class="ad-cartao-topo">
+                            <h2>Clientes</h2>
+                            <a class="ad-botao-sec pequeno" href="api/admin_exportar.php?tipo=clientes">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+                                Exportar CSV
+                            </a>
+                        </div>
+
+                        <div class="ad-barra" style="margin-bottom: 16px;">
+                            <label class="ad-busca">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                                <input class="ad-campo" type="search" id="clientes-busca" placeholder="Buscar por nome, e-mail, telefone ou CPF">
+                            </label>
+
+                            <div class="ad-filtros" id="clientes-situacao" role="group" aria-label="Situação">
+                                <button class="ad-filtro ativo" type="button" data-situacao="">Todos <span data-conta="total">0</span></button>
+                                <button class="ad-filtro" type="button" data-situacao="ativos">Ativos <span data-conta="ativos">0</span></button>
+                                <button class="ad-filtro" type="button" data-situacao="bloqueados">Bloqueados <span data-conta="bloqueados">0</span></button>
+                            </div>
+                        </div>
+
+                        <div id="clientes-tabela"></div>
+                        <div class="ad-paginacao" id="clientes-paginacao"></div>
+                    </div>
+                </section>
+
+                <!-- ========== FINANCEIRO ========== -->
+                <section class="ad-secao" id="sec-financeiro" hidden>
+                    <div class="ad-kpis" id="fin-kpis"></div>
+
+                    <div class="ad-grade-2">
+                        <div class="ad-cartao">
+                            <div class="ad-cartao-topo">
+                                <h2>Resultado mês a mês</h2>
+                                <a class="ad-botao-sec pequeno" id="fin-exportar" href="api/admin_exportar.php?tipo=financeiro">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg>
+                                    Exportar CSV
+                                </a>
+                            </div>
+                            <div id="fin-mensal"></div>
+                        </div>
+
+                        <div class="ad-cartao">
+                            <div class="ad-cartao-topo"><h2>Locações x vendas</h2></div>
+                            <div id="fin-tipos"></div>
+
+                            <div class="ad-cartao-topo" style="margin-top: 22px;"><h2>Formas de pagamento</h2></div>
+                            <div id="fin-metodos"></div>
+                        </div>
+                    </div>
+
+                    <div class="ad-grade-2" style="grid-template-columns: 1fr 1fr;">
+                        <div class="ad-cartao">
+                            <div class="ad-cartao-topo">
+                                <h2>Receita por categoria</h2>
+                                <small>Itens das locações pagas (sem a taxa de serviço)</small>
+                            </div>
+                            <div id="fin-categorias"></div>
+                        </div>
+                        <div class="ad-cartao">
+                            <div class="ad-cartao-topo">
+                                <h2>Equipamentos que mais faturam</h2>
+                                <small>Locações pagas</small>
+                            </div>
+                            <div id="fin-top"></div>
+                        </div>
+                    </div>
+
+                    <div class="ad-cartao">
+                        <div class="ad-cartao-topo">
+                            <h2>Pagamentos pendentes</h2>
+                            <small>Ainda não viraram receita. Confirme quando o dinheiro entrar.</small>
+                        </div>
+                        <div id="fin-pendentes"></div>
+                    </div>
+
+                    <div class="ad-cartao">
+                        <div class="ad-cartao-topo">
+                            <h2>Cancelamentos e estornos</h2>
+                            <small>Nenhum valor desta lista conta como receita</small>
+                        </div>
+                        <div id="fin-perdas"></div>
+                    </div>
+
+                    <div class="ad-cartao">
+                        <div class="ad-cartao-topo">
+                            <h2>Todas as movimentações</h2>
+                            <button class="ad-botao" type="button" id="fin-nova-venda">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                                Registrar venda
+                            </button>
+                        </div>
+
+                        <div class="ad-barra" style="margin-bottom: 16px;">
+                            <label class="ad-busca">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+                                <input class="ad-campo" type="search" id="fin-busca" placeholder="Buscar por código ou cliente">
+                            </label>
+
+                            <div class="ad-periodo-datas">
+                                <select class="ad-select" id="fin-tipo" aria-label="Tipo">
+                                    <option value="">Locações e vendas</option>
+                                    <option value="locacao">Só locações</option>
+                                    <option value="venda">Só vendas</option>
+                                </select>
+                                <select class="ad-select" id="fin-pagamento" aria-label="Pagamento">
+                                    <option value="">Todos os pagamentos</option>
+                                    <option value="aprovado">Aprovado</option>
+                                    <option value="pendente">Pendente</option>
+                                    <option value="estornado">Estornado</option>
+                                    <option value="cancelado">Cancelado</option>
+                                    <option value="recusado">Recusado</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div id="fin-operacoes"></div>
+                        <div class="ad-paginacao" id="fin-paginacao"></div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== JANELAS (modais) ========== -->
+    <div class="ad-modal" id="ad-modal" hidden>
+        <div class="ad-modal-caixa" id="ad-modal-caixa" role="dialog" aria-modal="true" aria-labelledby="ad-modal-titulo">
+            <div class="ad-modal-topo">
+                <div>
+                    <h3 id="ad-modal-titulo"></h3>
+                    <p id="ad-modal-sub"></p>
+                </div>
+                <button class="ad-modal-fechar" type="button" id="ad-modal-fechar" aria-label="Fechar">&times;</button>
+            </div>
+            <div id="ad-modal-corpo"></div>
+        </div>
+    </div>
+
+    <div class="ad-toast" id="ad-toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- RODAPÉ: mesma estrutura do restante do site -->
+    <footer class="rodape">
+
+        <div class="rodape-conteudo">
+
+            <div class="rodape-marca">
+                <a href="index.html#inicio" class="rodape-logo">
+                    <img src="logo.fluxo.png" alt="FLUXO">
+                </a>
+
+                <p>
+                    Facilitamos o seu acesso ao esporte com
+                    equipamentos de qualidade e praticidade
+                    que cabem no seu ritmo.
+                </p>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3>Links rápidos</h3>
+                <a href="produtos.html">Produtos</a>
+                <a href="como-funciona.html">Como Funciona</a>
+                <a href="sobre-nos.html">Sobre nós</a>
+                <a href="login.html">Login</a>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3>Contatos</h3>
+                <a href="https://wa.me/5512209872233"
+                   target="_blank"
+                   rel="noopener noreferrer">(12) 20987-2233</a>
+                <a href="mailto:fluxoesporte@gmail.com">
+                    fluxoesporte@gmail.com
+                </a>
+                <span>São Paulo - SP</span>
+            </div>
+
+            <div class="rodape-coluna">
+                <h3>Ajuda</h3>
+                <a href="perguntas-frequentes.html">Perguntas frequentes</a>
+                <a href="politica-de-locacao.html">Política de locação</a>
+                <a href="termos-de-uso.html">Termos de uso</a>
+            </div>
+
+        </div>
+
+        <div class="rodape-inferior">
+            <p>&copy; 2026 FLUXO. Todos os direitos reservados.</p>
+        </div>
+
+    </footer>
+
+</body>
+</html>
